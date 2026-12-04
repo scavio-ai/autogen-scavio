@@ -108,6 +108,17 @@ def create_booking_search_tool() -> FunctionTool:
             "ISO 4217 currency for prices, 3 letters (default 'USD'). Without it "
             "Booking picks a currency itself and identical requests can disagree.",
         ] = None,
+        market: Annotated[
+            str | None,
+            "Visitor country Booking prices for, two-letter code, case-insensitive "
+            "(default 'us'). Booking can show different rates, and shows taxes "
+            "differently, by visitor country: 'fr' returns what a visitor in France "
+            "sees. The us default lists VAT and city tax separately in "
+            "excluded_charges; price_with_charges is all-in either way. Supported: "
+            "ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, "
+            "gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, "
+            "se, sg, si, sk, th, tr, us, za; others are a 400.",
+        ] = None,
     ) -> str:
         """Booking.com properties for a destination and stay: live nightly price, review
         score, star rating, room type, deal badges.
@@ -148,6 +159,8 @@ def create_booking_search_tool() -> FunctionTool:
             rooms: Rooms required, >= 1 (default 1).
             currency: ISO 4217 currency for prices, 3 letters (default 'USD'). Without
                 it Booking picks a currency itself and identical requests can disagree.
+            market: Visitor country Booking prices for, two-letter code (default
+                'us'). Rates and tax display can differ by visitor country.
 
         Returns:
             JSON string with properties for a destination and stay: live nightly price,
@@ -175,6 +188,7 @@ def create_booking_search_tool() -> FunctionTool:
             "children_ages": children_ages,
             "rooms": rooms,
             "currency": currency,
+            "market": market,
         }
         params = {k: v for k, v in params.items() if v is not None}
 
@@ -229,6 +243,17 @@ def create_booking_hotel_tool() -> FunctionTool:
             "ISO 4217 currency for prices, 3 letters (default 'USD'). Without it "
             "Booking picks a currency itself and identical requests can disagree.",
         ] = None,
+        market: Annotated[
+            str | None,
+            "Visitor country Booking prices for, two-letter code, case-insensitive "
+            "(default 'us'). Booking can show different rates, and shows taxes "
+            "differently, by visitor country: 'fr' returns what a visitor in France "
+            "sees. The us default lists VAT and city tax separately in "
+            "excluded_charges; price_with_charges is all-in either way. Supported: "
+            "ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, "
+            "gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, "
+            "se, sg, si, sk, th, tr, us, za; others are a 400.",
+        ] = None,
     ) -> str:
         """One Booking.com property in full: rooms and rate plans, facilities, house
         rules, policies, images, review scores.
@@ -251,6 +276,8 @@ def create_booking_hotel_tool() -> FunctionTool:
             rooms: Rooms required, >= 1 (default 1).
             currency: ISO 4217 currency for prices, 3 letters (default 'USD'). Without
                 it Booking picks a currency itself and identical requests can disagree.
+            market: Visitor country Booking prices for, two-letter code (default
+                'us'). Rates and tax display can differ by visitor country.
 
         Returns:
             JSON string with one property in full: rooms and rate plans, facilities,
@@ -268,6 +295,7 @@ def create_booking_hotel_tool() -> FunctionTool:
             "children_ages": children_ages,
             "rooms": rooms,
             "currency": currency,
+            "market": market,
         }
         params = {k: v for k, v in params.items() if v is not None}
 
@@ -321,6 +349,17 @@ def create_booking_reviews_tool() -> FunctionTool:
             str | None,
             "ISO 4217 currency for prices, 3 letters (default 'USD').",
         ] = None,
+        market: Annotated[
+            str | None,
+            "Visitor country Booking prices for, two-letter code, case-insensitive "
+            "(default 'us'). Booking can show different rates, and shows taxes "
+            "differently, by visitor country: 'fr' returns what a visitor in France "
+            "sees. The us default lists VAT and city tax separately in "
+            "excluded_charges; price_with_charges is all-in either way. Supported: "
+            "ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, "
+            "gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, "
+            "se, sg, si, sk, th, tr, us, za; others are a 400.",
+        ] = None,
     ) -> str:
         """Booking.com guest reviews with the score breakdown by category and Booking's
         own praise/complaint summary.
@@ -341,6 +380,8 @@ def create_booking_reviews_tool() -> FunctionTool:
                 Ages, not a count.
             rooms: Rooms required, >= 1 (default 1).
             currency: ISO 4217 currency for prices, 3 letters (default 'USD').
+            market: Visitor country Booking prices for, two-letter code (default
+                'us'). Rates and tax display can differ by visitor country.
 
         Returns:
             JSON string with guest reviews with the score breakdown by category and
@@ -358,6 +399,7 @@ def create_booking_reviews_tool() -> FunctionTool:
             "children_ages": children_ages,
             "rooms": rooms,
             "currency": currency,
+            "market": market,
         }
         params = {k: v for k, v in params.items() if v is not None}
 
