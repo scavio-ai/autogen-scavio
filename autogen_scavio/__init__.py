@@ -5,6 +5,12 @@ from __future__ import annotations
 from autogen_core.tools import FunctionTool
 
 from autogen_scavio._client import configure
+from autogen_scavio.catalog import (
+    ScavioCatalogTool,
+    get_scavio_agent_tools,
+    get_scavio_platform_tools,
+    scavio_tool_name,
+)
 from autogen_scavio.tools.airbnb import (
     create_airbnb_listing_tool,
     create_airbnb_reviews_tool,
@@ -635,6 +641,10 @@ def create_scavio_tools(
 
 
 __all__ = [
+    "ScavioCatalogTool",
+    "get_scavio_agent_tools",
+    "get_scavio_platform_tools",
+    "scavio_tool_name",
     "__version__",
     "configure",
     "create_scavio_tools",

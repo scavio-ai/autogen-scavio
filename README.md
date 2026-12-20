@@ -77,6 +77,28 @@ async def main():
 asyncio.run(main())
 ```
 
+## Every endpoint: agent tools and platform tools
+
+The tools below are hand-written for 34 platforms. Two functions reach every Scavio endpoint (2,400+ on 337 platforms), from the tool list bundled with the `scavio` package:
+
+```python
+from autogen_agentchat.agents import AssistantAgent
+from autogen_ext.models.openai import OpenAIChatCompletionClient
+from autogen_scavio import get_scavio_agent_tools, get_scavio_platform_tools
+
+model = OpenAIChatCompletionClient(model="gpt-5-mini")
+
+# Three tools that reach all of them: search_tools, get_tool_details, call_tool.
+# The agent searches for the right endpoint, reads its inputs and calls it.
+agent = AssistantAgent("research", model_client=model, tools=get_scavio_agent_tools())
+print(await agent.run(task="What is Costco charging for regular gas near 98052?"))
+
+# Or every endpoint of a few platforms as its own tool: scavio_costco_gas, ...
+retail = AssistantAgent("retail", model_client=model, tools=get_scavio_platform_tools(["costco", "walmart"]))
+```
+
+Searching and reading a tool's details are free; calling a tool bills that endpoint's credits, stated in its description. An input the API refuses comes back with the tool's schema and is not charged, and errors come back as `{"error": ...}`. Keep platform lists short: each tool's definition is sent to the model on every turn, which is what the three agent tools avoid.
+
 ## Selective Tool Loading
 
 Load only the providers you need:
