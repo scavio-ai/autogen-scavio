@@ -7,7 +7,7 @@ always 1 credit.
 
 from __future__ import annotations
 
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Optional
 
 from autogen_core.tools import FunctionTool
 
@@ -403,23 +403,29 @@ def create_walmart_seller_products_tool() -> FunctionTool:
             "a product, search or offers response (e.g. '101480084'). The GUID "
             "`seller_id` 404s.",
         ],
+        page: Annotated[
+            Optional[int],
+            "Catalog page, 1-based, 40 items a page (default 1). Keep going while "
+            "has_next_page is true.",
+        ] = None,
     ) -> str:
-        """A seller's catalog; ~40 items server-rendered, total_count is the real
-        catalog size.
+        """A seller's catalog, 40 items a page.
 
         Args:
             seller_id: Numeric Walmart catalog seller id, as returned in
                 `seller_catalog_id` on a product, search or offers response (e.g.
                 '101480084'). The GUID `seller_id` 404s.
+            page: Catalog page, 1-based, 40 items a page (default 1).
 
         Returns:
-            JSON string with a seller's catalog; ~40 items server-rendered, total_count
-            is the real catalog size.
+            JSON string with one page of the seller's catalog, plus page,
+            total_pages, has_next_page and total_count.
         """
         client = get_async_client()
 
         params: dict = {
             "seller_id": seller_id,
+            "page": page,
         }
         params = {k: v for k, v in params.items() if v is not None}
 
@@ -430,10 +436,9 @@ def create_walmart_seller_products_tool() -> FunctionTool:
     return FunctionTool(
         scavio_walmart_seller_products,
         description=(
-            "A marketplace seller's catalog. Roughly the first 40 items are "
-            "server-rendered and returned; total_count reports the seller's real "
-            "catalog size. There is no pagination - the rest of the catalog is not "
-            "reachable. Costs 1 credit. Walmart is body-priced through `domain`, but "
+            "A marketplace seller's catalog, 40 items a page. Send page to walk the "
+            "rest; the response carries page, total_pages, has_next_page and "
+            "total_count. Costs 1 credit. Walmart is body-priced through `domain`, but "
             "this endpoint takes no domain, so it is always 1."
         ),
     )

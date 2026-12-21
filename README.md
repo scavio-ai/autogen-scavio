@@ -274,7 +274,7 @@ tools here. Requires `scavio>=0.23.0` (0.8.0 raises the floor).
 | Walmart | `scavio_walmart_category` | Products within a Walmart category, same product shape as search (1-2 credits by domain) |
 | Walmart | `scavio_walmart_offers` | Seller offers for a product: price, seller, condition, buy-box flag |
 | Walmart | `scavio_walmart_seller` | Marketplace seller storefront: name, rating, review count, Pro Seller badge, business... |
-| Walmart | `scavio_walmart_seller_products` | A seller's catalog; ~40 items server-rendered, total_count is the real catalog size |
+| Walmart | `scavio_walmart_seller_products` | A seller's catalog, 40 items a page (`page`) |
 | Reddit | `scavio_reddit_search` | Post search (query and cursor only, `data.results`) |
 | Reddit | `scavio_reddit_search_suggestions` | Autocomplete suggestions for a search query |
 | Reddit | `scavio_reddit_post` | Post metadata by URL, without comments |

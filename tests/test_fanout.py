@@ -408,3 +408,9 @@ def test_lookup_first_platforms_expose_their_entry_point():
         "scavio_google_ads_advertisers",
     ):
         assert name in tools, name
+
+
+async def test_walmart_seller_products_forwards_page(recorder):
+    tool = _tools_by_name()["scavio_walmart_seller_products"]
+    await tool.run_json({"seller_id": "101480084", "page": 3}, None)
+    assert recorder[-1] == ("walmart.seller_products", {"seller_id": "101480084", "page": 3})
